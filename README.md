@@ -1,70 +1,19 @@
-# Getting Started with Create React App
+# Priyansh Kashyap’s portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React portfolio with projects, work history and short engineering articles. The site uses hash links so article URLs work on a static host without routing rules.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+Install dependencies with `npm ci`. Run `npm start` and open [localhost:3000](http://localhost:3000). Run `npm test -- --watchAll=false` for the article tests and `npm run build` to produce the static site in `build/`.
 
-### `npm start`
+## Add an article
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Append an entry in [src/posts.js](src/posts.js). Use a unique lowercase slug with hyphens and keep it stable when editing a title. The article index is at `#articles/all`, and each post has a link at `#articles/<slug>`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Each section starts with a heading followed by paragraphs or a code block such as `{ code: "SELECT 1;" }`. An optional reference is a pair containing the link text and URL. The first three posts appear on the homepage and use the cover names `servers`, `world` and `rocket` from the shared illustration.
 
-### `npm test`
+## Update the portfolio
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Edit the introduction and social links in [Home.js](src/components/Home.js), employment in [About.js](src/components/About.js) and project details in [Projects.js](src/components/Projects.js). The résumé download uses [Priyansh_SDE1.pdf](src/assets/Priyansh_SDE1.pdf).
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The header and article artwork were generated for this portfolio. Inter and Space Grotesk are served locally through Fontsource. Their licenses are in [font-licenses.txt](public/font-licenses.txt).

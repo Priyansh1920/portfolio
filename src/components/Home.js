@@ -1,57 +1,34 @@
-import React from "react";
-import "./Home.css";
-import profileImage from "../assets/Priyansh.png";
-import resume from "../assets/Priyansh_SDE1.pdf";
-import { ReactTyped } from 'react-typed';  // Preferred
+import { FiFolder, FiMail } from "react-icons/fi";
+import { FaGithub, FaLinkedinIn, FaInstagram } from "react-icons/fa";
+import night from "../assets/night.webp";
 
-const Home = ({ id }) => {
+export const email = "kashyappriyansh909@gmail.com";
+
+export function Socials({ footer = false }) {
   return (
-    <section id={id} className="home">
-      <div className="home-left">
-        <p className="status">
-          <svg width="10" height="10" viewBox="0 0 10 10" className="status-dot">
-            <circle cx="5" cy="5" r="5" />
-          </svg>
-          Available for work
-        </p>
-        <h1>
-          <span className="highlight3"> MY NAME IS</span><br /> <span className="highlight2">PRIYANSH</span>
-        </h1>
-        <h2>
-          I'm a{"  "}
-          <ReactTyped
-            className="highlight"
-            strings={[
-              " SDE-1 Backend Engineer @ Digantara",
-              " Full Stack Developer",
-              " React Native & Flutter Expert",
-              " Cloud & Backend Engineer",
-            ]}
-            typeSpeed={70}
-            backSpeed={40}
-            loop
-          />
-        </h2>
-        <p>
-          “Architecting scalable full-stack applications and creating user-centric experiences.”
-        </p>
-        <div className="home-actions">
-          <a href="#contact" className="hire-me">Hire Me</a>
-          <a
-            href={resume}
-            download="Priyansh_Kashyap_Resume.pdf"
-            className="resume-btn"
-          >
-            Download Resume
-          </a>
-        </div>
-      </div>
+    <div className="socials">
+      <a href="https://github.com/Priyansh1920" aria-label="GitHub"><FaGithub /></a>
+      <a href="https://www.linkedin.com/in/priyansh-kashyap-877140250" aria-label="LinkedIn"><FaLinkedinIn /></a>
+      {footer ? <a href="https://www.instagram.com/priyanshkashyap9/" aria-label="Instagram"><FaInstagram /></a> :
+        <a href={"mailto:" + email} aria-label="Email Priyansh"><FiMail /></a>}
+    </div>
+  );
+}
 
-      <div className="home-right">
-        <img src={profileImage} alt="Priyansh Kashyap" className="profile-img" />
+export default function Home() {
+  return (
+    <section className="hero" id="home">
+      <div className="scene"><img alt="" fetchPriority="high" src={night} /></div>
+      <div className="container intro">
+        <p className="availability">Available for work</p>
+        <h1>Hi, I’m <span>Priyansh</span></h1>
+        <p className="role">Backend Engineer <span>at</span> <a href="https://www.digantara.co.in/">Digantara</a></p>
+        <p className="bio">I build APIs and mobile apps, and write about the system design decisions behind them.</p>
+        <div className="actions">
+          <a className="button primary" href="#projects"><FiFolder /> View projects</a>
+          <Socials />
+        </div>
       </div>
     </section>
   );
-};
-
-export default Home;
+}

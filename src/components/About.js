@@ -1,89 +1,37 @@
-import React from "react";
-import "./About.css";
+import { FiUser } from "react-icons/fi";
+import profile from "../assets/Priyansh.png";
 import TechStack from "./TechStack";
+import Services from "./Services";
 
-const About = ({ id }) => {
+const experience = [
+  ["Sep 2026 – Present", "Digantara", "Backend Engineer, SDE-1", "I build and maintain backend services and REST APIs.", "https://www.digantara.co.in/"],
+  ["Jun 2025 – Aug 2026", "CrossBo AI", "Full Stack Engineer, SDE-1", "I shipped features for Genie and Luna across 10+ hotel chains and cut asset load times by about 30% with CDN caching.", "https://www.crossbo.com/"],
+  ["Jun 2024 – Dec 2024", "Novus Hi-Tech", "Full Stack Engineering Intern", "I built live video streaming and real-time tracking features with React Native, Node.js and MongoDB.", "https://novushitech.com/"],
+  ["May 2023 – Jul 2023", "GirlScript Summer of Code", "Coordinator", "I contributed to open-source mobile apps and coordinated work with other developers."]
+];
+
+export default function About() {
   return (
-    <section id={id} className="about">
-      <h2 className="section-heading">
-        About <span className="highlight">Me</span>
-      </h2>
-
-      <div className="about-grid">
-        <div className="about-text">
-          <h3>
-            I am <span className="highlight">Priyansh Kashyap</span>
-          </h3>
-          <p>
-            I am currently working as an SDE-1 (Backend Engineer) at Digantara, where I build and scale backend services and APIs. Previously, I shipped end-to-end features across the frontend and backend at CrossBo AI. My experience spans full stack development, REST API design, CMS integration, cloud infrastructure (AWS, S3), and cross-platform app development.
-          </p>
-
-          <div className="stats-box">
-            <div className="stat-item">
-              <h3>1.5 yr+</h3>
-              <p> Experience </p>
-            </div>
-            <div className="stat-item">
-              <h3>800+</h3>
-              <p > <a className="stat-item-link " href="https://leetcode.com/u/Honey_19/" target="_blank" rel="noopener noreferrer">Problems Solved (DSA)</a></p>
-            </div>
-            <div className="stat-item">
-              <h3>15+</h3>
-              <p > <a className="stat-item-link " href="https://github.com/Priyansh1920" target="_blank" rel="noopener noreferrer">Completed Projects</a></p>
-            </div>
-          </div>
-        </div>
-
-        <TechStack />
-      </div>
-
-      {/* Experience */}
-      <div className="experience">
-        <h3 className="about-subheading"><span className="about-bullet"></span>EXPERIENCE</h3>
-
-        {/* Digantara */}
-        <div className="exp-card">
-          <span className="year">Sep 2026 – Present</span>
-          <h4> <a href="https://www.digantara.co.in/" target="_blank" rel="noopener noreferrer">SDE-1 (Backend Engineer) – Digantara</a></h4>
-          <p>
-            Backend engineer building and maintaining scalable services and APIs.
-          </p>
-        </div>
-
-        {/* CrossBo AI */}
-        <div className="exp-card">
-          <span className="year">June 2025 – Aug 2026</span>
-          <h4> <a href="https://www.crossbo.com/" target="_blank" rel="noopener noreferrer">SDE-1 (Full Stack) – CrossBo AI</a></h4>
-          <p>
-            Shipped full-stack features across Genie and Luna apps for 10+ international hotel chains.
-            Diagnosed critical production incidents, architected scalable REST APIs, and slashed
-            asset load time by ~30% using CDN caching.
-          </p>
-        </div>
-
-        {/* Novus Hi-Tech */}
-        <div className="exp-card">
-          <span className="year">June 2024 – Dec 2024</span>
-          <h4> <a href="https://novushitech.com/" target="_blank" rel="noopener noreferrer">SDE Intern (Full Stack) – Novus Hi-Tech</a></h4>
-          <p>
-            Engineered a cross-platform mobile app using <b>React Native, Node.js, and MongoDB</b>.
-            Boosted performance by 30% via rendering optimizations, and implemented interactive
-            features including live video streaming and real-time tracking.
-          </p>
-        </div>
-
-        {/* GirlScript */}
-        <div className="exp-card">
-          <span className="year">May 2023 – July 2023</span>
-          <h4>GirlScript Summer of Code – Coordinator</h4>
-          <p>
-            Worked as an open-source contributor and coordinator in various App development projects,
-            managing deliverables and collaborating with open-source developers.
-          </p>
+    <section id="about" className="container block">
+      <h2><FiUser />About me</h2>
+      <div className="profile">
+        <img src={profile} alt="Priyansh Kashyap" loading="lazy" />
+        <div>
+          <p>I’m Priyansh, a backend engineer with a background in mobile development. I’ve worked on both sides of an API, from the database query to the screen that renders the result.</p>
+          <p>Outside work, I’ve built <a href="https://github.com/Priyansh1920">15+ projects</a> and solved <a href="https://leetcode.com/u/Honey_19/">800+ problems on LeetCode</a>.</p>
         </div>
       </div>
+      <h3>Experience</h3>
+      {experience.map(([dates, company, role, summary, link]) => (
+        <div className="job" key={company}>
+          <span>{dates}</span>
+          <div><h4>{link ? <a href={link}>{company}</a> : company}</h4>{role}<p>{summary}</p></div>
+        </div>
+      ))}
+      <h3>Tech stack</h3>
+      <TechStack />
+      <h3 id="services">Services</h3>
+      <Services />
     </section>
   );
-};
-
-export default About;
+}

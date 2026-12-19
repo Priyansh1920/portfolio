@@ -1,69 +1,86 @@
-import React, { useEffect, useLayoutEffect, useRef } from "react";
-import "./App.css";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { FiDownload, FiMenu, FiX } from "react-icons/fi";
+import resume from "./assets/Priyansh_SDE1.pdf";
 import Home from "./components/Home";
 import About from "./components/About";
-import Services from "./components/Services";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
-import ParticlesBackground from "./components/ParticlesBackground";
+import { Articles, ArticlePage, ArticleIndex } from "./components/Articles";
+import { posts } from "./posts";
+import "./App.css";
 
-function App() {
-  const backgroundRef = useRef(null);
-  const navRef = useRef(null);
+const sections = ["home", "articles", "projects", "about", "contact"];
 
-  // Publish the fixed navbar's height as --nav-h so content and anchor
-  // scrolling can clear it, even if the navbar's height changes (e.g. wrapping).
-  useLayoutEffect(() => {
-    const nav = navRef.current;
-    const update = () =>
-      document.documentElement.style.setProperty("--nav-h", `${nav.offsetHeight}px`);
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(nav);
-    return () => observer.disconnect();
-  }, []);
+function Header({ reading }) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
 
-  // Track mouse for the background gradient. Written straight to CSS variables
-  // so moving the mouse doesn't re-render the whole app.
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      const el = backgroundRef.current;
-      if (!el) return;
-      el.style.setProperty("--mx", `${(e.clientX / window.innerWidth) * 100}%`);
-      el.style.setProperty("--my", `${(e.clientY / window.innerHeight) * 100}%`);
+    if (reading) return;
+    const update = () => {
+      const bottom = window.scrollY + window.innerHeight >= document.body.scrollHeight - 2;
+      const current = sections.filter(id => document.getElementById(id)?.getBoundingClientRect().top <= 150);
+      setActive(bottom ? "contact" : current.pop() || "home");
     };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [reading]);
 
   return (
-    <>
-      {/* Background Layer */}
-      <div className="background-layer" ref={backgroundRef} />
-      <ParticlesBackground />
-      <header className="navbar" ref={navRef}>
-        <h1 className="logo">PRIYANSH <span className="highlight">KASHYAP</span></h1>
-        <nav>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
+    <header onKeyDown={event => event.key === "Escape" && setOpen(false)}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
+      <div className="container bar" onClick={event => { if (event.target.closest("a")) setOpen(false); }}>
+        <a className="brand" href="#home">
+          <img width="33" height="28" src={process.env.PUBLIC_URL + "/mark.svg"} alt="" />
+          Priyansh Kashyap
+        </a>
+        <nav id="navigation" className={open ? "open" : ""} aria-label="Portfolio">
+          {sections.map(id => (
+            <a key={id} href={"#" + id} aria-current={(reading ? "articles" : active) === id ? "location" : undefined}>{id}</a>
+          ))}
         </nav>
-      </header>
-      {/* Main Content */}
-      <div className="main-content">
-        <Home id="home" />
-        <About id="about" />
-        <Projects id="projects" />
-        <Services id="services" />
-        <Contact id="contact" />
+        <a className="button outline" download="Priyansh_Kashyap_Resume.pdf" href={resume}>
+          <FiDownload /> Resume
+        </a>
+        <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="navigation"
+          className="menu" onClick={() => setOpen(!open)}>{open ? <FiX /> : <FiMenu />}</button>
       </div>
-    </>
+    </header>
   );
 }
 
-export default App;
+export default function App() {
+  const [hash, setHash] = useState(window.location.hash);
+  const post = posts.find(p => hash === "#articles/" + p.slug);
+  const index = hash === "#articles/all";
+  const reading = Boolean(post || index);
+
+  useEffect(() => {
+    const navigate = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+
+  useLayoutEffect(() => {
+    document.title = post ? post.title + " | Priyansh Kashyap" :
+      index ? "Articles | Priyansh Kashyap" : "Priyansh Kashyap | Backend Engineer";
+    if (reading) {
+      window.scrollTo(0, 0);
+      document.querySelector("main").focus({ preventScroll: true });
+    } else if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    }
+  }, [hash, index, post, reading]);
+
+  return (
+    <>
+      <Header reading={reading} />
+      <main tabIndex={-1}>
+        {post ? <ArticlePage post={post} /> : index ? <ArticleIndex /> :
+          <><Home /><Articles /><Projects /><About /></>}
+      </main>
+      <Contact />
+    </>
+  );
+}

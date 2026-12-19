@@ -1,5 +1,4 @@
 import React from "react";
-import "./TechStack.css";
 import {
   SiReact,
   SiJavascript,
@@ -17,7 +16,6 @@ import {
 import { TbBrandReactNative } from "react-icons/tb";
 import { FaDatabase } from "react-icons/fa";
 
-// Edit this list to add or remove cards. `color` tints the icon and hover glow.
 const TECH = [
   { name: "React", Icon: SiReact, color: "#61dafb" },
   { name: "React Native", Icon: TbBrandReactNative, color: "#8ab4ff" },
@@ -35,21 +33,10 @@ const TECH = [
   { name: "Git", Icon: SiGit, color: "#f05032" },
 ];
 
-const COLUMNS = 3;
-
-const TechStack = () => (
-  <div className="tech-grid">
-    {Array.from({ length: COLUMNS }, (_, col) => (
-      <div className="tech-column" key={col}>
-        {TECH.filter((_, i) => i % COLUMNS === col).map(({ name, Icon, color }) => (
-          <div className="tech-card" key={name} style={{ "--tech-color": color }}>
-            <Icon className="tech-icon" aria-hidden="true" />
-            <span className="tech-label">{name}</span>
-          </div>
-        ))}
-      </div>
-    ))}
-  </div>
-);
-
-export default TechStack;
+export default function TechStack() {
+  return (
+    <div className="tech">
+      {TECH.map(({name, Icon, color}) => <span key={name}><Icon color={color} />{name}</span>)}
+    </div>
+  );
+}
