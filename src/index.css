@@ -1,15 +1,23 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
 
 :root {
   color-scheme: dark;
-  --ink: #f6f5fc;
-  --muted: #b5b4c4;
-  --accent: #b699ff;
-  --bg: #0b0b12;
-  --panel: #14141e;
-  --line: #292934;
+  --ink: #ecebf3;
+  --soft: #c9c8d6;
+  --muted: #a09fb0;
+  --faint: #8f8ea0;
+  --accent: #b39dfa;
+  --teal: #86c6c2;
+  --amber: #d6b27f;
+  --blue: #9fb8e8;
+  --bg: #0d0d13;
+  --panel: #121219;
+  --cover: #13131b;
+  --line: #22222c;
   --heading: "Space Grotesk Variable", sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
   --bar: 76px;
   scroll-padding-top: var(--bar);
 }
@@ -36,4 +44,4 @@ a:hover, button:hover, p a { color: var(--accent); }
 main:focus { outline: none; }
 ::selection { background: #6345af; color: white; }
 svg { flex-shrink: 0; }
-.container { width: min(86%, 1160px); margin-inline: auto; }
+.container { width: min(88%, 1160px); margin-inline: auto; }

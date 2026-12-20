@@ -5,7 +5,7 @@ export const posts = [
     slug: "caching-strategies",
     title: "Caching strategies explained",
     topic: "Caching",
-    cover: "servers",
+    cover: "layers",
     intro: "A hotel changes the price of a room. How long should the old price stay on a guest’s screen?",
     sections: [
       ["Start with the cost of a stale answer",
@@ -25,7 +25,7 @@ export const posts = [
     slug: "how-a-cdn-works",
     title: "How a CDN delivers content faster",
     topic: "Networking",
-    cover: "world",
+    cover: "network",
     intro: "When I worked on image and video delivery for a mobile app, the useful question was how far each file had to travel.",
     sections: [
       ["The first request",
@@ -43,7 +43,7 @@ export const posts = [
     slug: "scaling-and-latency",
     title: "Why more servers can still mean slow APIs",
     topic: "Performance",
-    cover: "rocket",
+    cover: "racks",
     intro: "An API has plenty of spare CPU, yet users wait half a second for a response. Where did the time go?",
     sections: [
       ["Count the round trips",

@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { FiBookOpen, FiClock, FiGrid, FiSearch } from "react-icons/fi";
+import { FiClock, FiGrid, FiSearch } from "react-icons/fi";
 import { posts } from "../posts";
+import { covers } from "./Covers";
 
 function Metadata({ post }) {
   const words = [post.intro, ...post.sections.flat()].map(x => x.code || x).join(" ").split(/\s+/).length;
@@ -15,13 +16,13 @@ export function Articles() {
   return (
     <section id="articles" className="container block">
       <div className="heading">
-        <h2><FiBookOpen />Articles</h2>
-        <a href="#articles/all" className="more">View all articles <FiGrid /></a>
+        <h2>Articles</h2>
+        <a href="#articles/all" className="more">View all articles <span aria-hidden="true">→</span></a>
       </div>
       <div className="cards">
         {posts.slice(0, 3).map(post => (
           <a key={post.slug} href={"#articles/" + post.slug} className={"card " + post.cover}>
-            <div className="cover" />
+            <div className="cover">{covers[post.cover]}</div>
             <div className="details">
               <Metadata post={post} />
               <h3>{post.title}</h3>

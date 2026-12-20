@@ -1,4 +1,3 @@
-import { FiFolder } from "react-icons/fi";
 import { FaGithub } from "react-icons/fa";
 import bn1 from "../assets/projects/Booknest_1.png";
 import bn2 from "../assets/projects/Booknest_2.png";
@@ -44,19 +43,19 @@ export default function Projects() {
   return (
     <section id="projects" className="container block">
       <div className="heading">
-        <h2><FiFolder />Projects</h2>
-        <a href="https://github.com/Priyansh1920" className="more">GitHub <FaGithub /></a>
+        <h2>Projects</h2>
+        <a href="https://github.com/Priyansh1920" className="more">GitHub <span aria-hidden="true">→</span></a>
       </div>
       <div className="projects">
         {projectsList.map(({title, description, techStack, link, images}) => (
           <a href={link} key={title} className="project">
-            <div className="screens">
+            <div className="screens cover">
               {images.map(image => <img loading="lazy" alt="" key={image} src={image} />)}
             </div>
             <div className="details">
               <h3>{title}<FaGithub /></h3>
               <p>{description}</p>
-              <span>{techStack}</span>
+              <span>{techStack.split(", ").join(" · ")}</span>
             </div>
           </a>
         ))}

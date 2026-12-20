@@ -32,7 +32,7 @@ function Header({ reading }) {
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
       <div className="container bar" onClick={event => { if (event.target.closest("a")) setOpen(false); }}>
         <a className="brand" href="#home">
-          <img width="33" height="28" src={process.env.PUBLIC_URL + "/mark.svg"} alt="" />
+          <span className="monogram" aria-hidden="true">PK</span>
           Priyansh Kashyap
         </a>
         <nav id="navigation" className={open ? "open" : ""} aria-label="Portfolio">
